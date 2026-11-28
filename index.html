@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKAB - Répertoire Officiel des Diplômés</title>
+    <title>UKAB - Liste Officielle des Étudiants en Ordre de Minerval</title>
     <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 0; padding: 15px; }
-        .container { max-width: 960px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 0; padding: 0; }
+        nav { background: #002d5e; padding: 15px; text-align: center; }
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; font-size: 15px; }
+        nav a:hover, nav a.active { text-decoration: underline; color: #ffd700; }
+        .container { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         header { text-align: center; border-bottom: 2px solid #004085; padding-bottom: 15px; margin-bottom: 20px; }
         header h1 { margin: 0; color: #004085; font-size: 20px; }
         header p { margin: 5px 0 0; font-weight: bold; color: #555; font-size: 14px; }
         .year-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
-        .tab-btn { padding: 8px 12px; border: 1px solid #004085; background: #fff; color: #004085; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .tab-btn { padding: 8px 14px; border: 1px solid #004085; background: #fff; color: #004085; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .tab-btn.active { background: #004085; color: #fff; }
         .controls { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
         input, select { padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 15px; }
@@ -21,98 +24,95 @@
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; font-size: 14px; }
         th { background: #004085; color: #fff; }
+        tr:hover { background-color: #f1f5f9; }
+        .badge-ok { background: #d4edda; color: #155724; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
         .empty-message { text-align: center; padding: 25px; background: #f8fafc; border: 1px dashed #cbd5e1; color: #64748b; display: none; margin-top: 10px; }
         footer { margin-top: 25px; text-align: right; font-size: 13px; color: #666; border-top: 1px solid #eee; padding-top: 12px; }
     </style>
 </head>
 <body>
 
+<nav>
+    <a href="index.html" class="active">Étudiants en Ordre (Minerval)</a>
+    <a href="contact.html">Secrétariat & Contact</a>
+</nav>
+
 <div class="container">
     <header>
         <h1>UKAB - SECRÉTARIAT GÉNÉRAL ACADÉMIQUE</h1>
-        <p>LISTE DÉCLARATIVE OFFICIELLE DES ÉTUDIANTS DE BAC 3</p>
+        <p>LISTE OFFICIELLE DES ÉTUDIANTS EN ORDRE DE MINERVAL (100 % SOLDÉ)</p>
     </header>
 
     <div class="year-tabs">
-        <button type="button" class="tab-btn active" data-year="ALL">Toutes les années</button>
-        <button type="button" class="tab-btn" data-year="2025-2026">2025-2026</button>
-        <button type="button" class="tab-btn" data-year="2024-2025">2024-2025</button>
-        <button type="button" class="tab-btn" data-year="2023-2024">2023-2024</button>
-        <button type="button" class="tab-btn" data-year="2022-2023">2022-2023</button>
-        <button type="button" class="tab-btn" data-year="2021-2022">2021-2022</button>
+        <button type="button" class="tab-btn active" data-year="ALL">Toutes les années (88)</button>
+        <button type="button" class="tab-btn" data-year="2025-2026">2025-2026 (10)</button>
+        <button type="button" class="tab-btn" data-year="2024-2025">2024-2025 (78)</button>
     </div>
 
     <div class="controls">
         <input type="search" id="champRecherche" placeholder="Tapez un nom pour filtrer directement...">
-        <select id="filtreFiliere">
-            <option value="ALL">Toutes les filières</option>
-            <option value="Soins Généraux / Sciences Infirmières">Soins Généraux / Sciences Infirmières</option>
-            <option value="Droit">Droit</option>
+        <select id="filtrePromotion">
+            <option value="ALL">Toutes les promotions</option>
+            <option value="BAC 1 S.I.">BAC 1 S.I.</option>
+            <option value="BAC 2 S.I.">BAC 2 S.I.</option>
+            <option value="BAC 3 S.I.">BAC 3 S.I.</option>
+            <option value="BAC 1 Droit">BAC 1 Droit</option>
+            <option value="BAC 2 Droit">BAC 2 Droit</option>
+            <option value="BAC 3 Droit">BAC 3 Droit</option>
         </select>
     </div>
 
-    <div class="stats" id="compteur">Affichage de 71 étudiant(s)</div>
+    <div class="stats" id="compteur">Affichage de 88 étudiant(s) en ordre de minerval</div>
 
     <div class="table-wrapper">
         <table id="tableauEtudiants">
             <thead>
                 <tr>
                     <th>N°</th>
-                    <th>Nom, Post-nom et Prénom</th>
-                    <th>Filière (Bac 3)</th>
-                    <th>Année</th>
+                    <th>Nom et Post-nom</th>
+                    <th>Promotion</th>
+                    <th>Année Académique</th>
+                    <th>Situation Minerval</th>
                 </tr>
             </thead>
             <tbody id="corpsTableau">
-                <!-- 2025-2026 -->
-                <tr><td>1</td><td>BANZA NGOY Irguèle</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>2</td><td>BULAMBO BULAMBO Dominique</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>3</td><td>DISHA NTAMBO Hervé</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>4</td><td>ILUNGA MPYANA Samy</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>5</td><td>ILUNGA WA NGOY FWAMBA</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>6</td><td>KABONGO MULONGON Eneque</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>7</td><td>KAPATA NYANGA Jean</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>8</td><td>KAZADI KAYAMBA Léon</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>9</td><td>KAZADI NTAMBO Robert</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>10</td><td>KUMWIMBA NGOMBE Chanelle</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>11</td><td>MALOBA KAZADI Nadège</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>12</td><td>MBUYU WA BANZA Alain</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>13</td><td>MPOYO ILUNGA Augustine</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>14</td><td>MUNDADI EBONDO Justin</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>15</td><td>MUKWAMPA KIZENGA Bienvenu</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>16</td><td>MUTAMBA KABWIKA Martin</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>17</td><td>MWABI NGOY Raoul</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>18</td><td>NGOY MWADI Nathalie</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>19</td><td>NGOY NSHIMBA Raymond</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>20</td><td>NGOY WA NGOY Rémy</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>21</td><td>NKULU MBAYO BAHATI</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>22</td><td>NSENGA MUTOMBO Esaïe</td><td>Soins Généraux / Sciences Infirmières</td><td>2025-2026</td></tr>
-                <tr><td>1</td><td>BWENYI KISONGA Dieme</td><td>Droit</td><td>2025-2026</td></tr>
-                <tr><td>2</td><td>KABANGE WA MBUKA Angoulevent</td><td>Droit</td><td>2025-2026</td></tr>
-                <tr><td>3</td><td>KINGA WA MULENDA KATONTO</td><td>Droit</td><td>2025-2026</td></tr>
-                <tr><td>4</td><td>KITENGIE KITENGIE Dieu merci</td><td>Droit</td><td>2025-2026</td></tr>
-                <tr><td>5</td><td>WAKUKITEMENE MUKAYA Libanais</td><td>Droit</td><td>2025-2026</td></tr>
+                <!-- ========================================================= -->
+                <!-- ANNEE ACADEMIQUE 2025-2026 (10 étudiants minerval soldé)  -->
+                <!-- ========================================================= -->
+                <tr><td>1</td><td>BULAMBO BULAMBO Dominique</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>2</td><td>KAZADI KAYAMBA Leon</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>3</td><td>KAZADI NTAMBO Robert</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>4</td><td>MBUYU WA BANZA Alain</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>5</td><td>MUNDADI EBONDO Justin</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>6</td><td>NGOY MWADI Nathalie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>7</td><td>NGOY WA NGOY Remy</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>8</td><td>NSENGA MUTOMBO Esaie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>9</td><td>KABANGE WA MBUKA Angoulevent</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <tr><td>10</td><td>KITENGIE KITENGIE Dieu merci</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
 
-                <!-- 2024-2025 -->
-                <tr><td>1</td><td>ILUNGA KABAMBA Idriss</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>2</td><td>ILUNGA KASONGO Platon</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>3</td><td>KABAMBA YUMBA Yannick</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>4</td><td>KABANGE WA KAKOMA Patrick</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>5</td><td>KABANGE WA NGOY Chrisman</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>6</td><td>KABIZUMBA NGOY Thomas</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>7</td><td>KABULO LWA LA Benjamin</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>8</td><td>KALONDA MPOYO Léonard</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>9</td><td>KALONDA WA KALONDA Londres</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>10</td><td>KASONGO ILUNGA bisuya</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>11</td><td>KASONGO MUTOMBO Julien</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>12</td><td>KASONGO NGOY KITOMBOKELA</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>13</td><td>KAZADI KAYUMBA Espoir</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>14</td><td>KISULA WA NGOY Bellange</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>15</td><td>KITENGE WA KABANGA pipo</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>16</td><td>LOMBE KAZADI Bienvenu</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>17</td><td>MBUYU MASANGU Chérubin</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>18</td><td>MPANGA WA NSHIMBA Fanfan</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>19</td><td>MPOYO MWAKAKI Victor</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>20</td><td>MULEYA MUKAYA Sylvie</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>21</td><td>MUTAMBA KAYEMBE Stetemba</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
-                <tr><td>22</td><td>MUTOMBO KAZADI Emmanuel</td><td>Soins Généraux / Sciences Infirmières</td><td>2024-2025</td></tr>
+                <!-- ========================================================= -->
+                <!-- ANNEE ACADEMIQUE 2024-2025 (78 étudiants minerval soldé)  -->
+                <!-- ========================================================= -->
+                <!-- BAC 1 S.I. (23 étudiants) -->
+                <tr><td>1</td><td>BANZA BWANGA Damu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>2</td><td>David LUYENGA Gloire</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>3</td><td>DIBWE WA KASONGO Batwa</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>4</td><td>ILUNGA MUTOMBO Beston</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>5</td><td>ILUNGA NKULA Clovis</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>6</td><td>KALALA NUMBI Barthelemie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>7</td><td>KASONGO KAHAYA Laurent</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>8</td><td>KUMWIMBA NGOY Heritier</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>9</td><td>LENGE MUTENDE Bartard</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>10</td><td>MALOBA UMPEMBA Jean</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>11</td><td>MBUYU WA BANZA Milene</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>12</td><td>MPOYO BANZE Genevieve</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>13</td><td>MUSEKA WA NUMBI Felicien</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>14</td><td>MUTOMBO KASONGO Chaud</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>15</td><td>MUTOMBO MALOBA Doyen</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>16</td><td>MUTWALE WA BANZA Serge</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>17</td><td>NGOY MWANA Nera</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>18</td><td>NGOY WA NGOY Elie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>19</td><td>NUMBI MBUYU Denu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>20</td><td>SANGA MULEYA Lajoie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>21</td><td>TSHOMBA MULONGOY Leon</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <tr><td>22</td><td>TWITE NDAY Idris</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
