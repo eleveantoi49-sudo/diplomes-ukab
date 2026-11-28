@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKAB - Liste Officielle des Étudiants en Ordre de Minerval</title>
+    <title>UKAB - Liste Officielle Provisoire des Étudiants Inscrits</title>
     <style>
         body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 0; padding: 0; }
         nav { background: #002d5e; padding: 15px; text-align: center; }
@@ -12,20 +12,20 @@
         .container { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         header { text-align: center; border-bottom: 2px solid #004085; padding-bottom: 15px; margin-bottom: 20px; }
         header h1 { margin: 0; color: #004085; font-size: 20px; }
-        header p { margin: 5px 0 0; font-weight: bold; color: #555; font-size: 14px; }
-        .year-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
-        .tab-btn { padding: 8px 14px; border: 1px solid #004085; background: #fff; color: #004085; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        header p { margin: 6px 0 0; font-weight: bold; color: #555; font-size: 14px; }
+        .notice { background: #eef4fb; border-left: 4px solid #004085; padding: 12px 15px; margin-bottom: 18px; font-size: 14px; color: #2c3e50; }
+        .year-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+        .tab-btn { padding: 9px 16px; border: 1px solid #004085; background: #fff; color: #004085; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .tab-btn.active { background: #004085; color: #fff; }
         .controls { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
         input, select { padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 15px; }
         input { flex: 1; min-width: 220px; }
-        .stats { font-size: 14px; font-weight: bold; color: #004085; margin-bottom: 10px; }
         .table-wrapper { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; font-size: 14px; }
+        th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid #ddd; font-size: 14px; }
         th { background: #004085; color: #fff; }
         tr:hover { background-color: #f1f5f9; }
-        .badge-ok { background: #d4edda; color: #155724; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .badge-ok { background: #d4edda; color: #155724; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; }
         .empty-message { text-align: center; padding: 25px; background: #f8fafc; border: 1px dashed #cbd5e1; color: #64748b; display: none; margin-top: 10px; }
         footer { margin-top: 25px; text-align: right; font-size: 13px; color: #666; border-top: 1px solid #eee; padding-top: 12px; }
     </style>
@@ -33,25 +33,29 @@
 <body>
 
 <nav>
-    <a href="index.html" class="active">Étudiants en Ordre (Minerval)</a>
+    <a href="index.html" class="active">Liste des Inscrits</a>
     <a href="contact.html">Secrétariat & Contact</a>
 </nav>
 
 <div class="container">
     <header>
         <h1>UKAB - SECRÉTARIAT GÉNÉRAL ACADÉMIQUE</h1>
-        <p>LISTE OFFICIELLE DES ÉTUDIANTS EN ORDRE DE MINERVAL (100 % SOLDÉ)</p>
+        <p>LISTE OFFICIELLE (PROVISOIRE) DES ÉTUDIANTS RÉGULIÈREMENT INSCRITS</p>
     </header>
 
+    <div class="notice">
+        <strong>Avis aux étudiants :</strong> Seuls les étudiants ayant satisfait à l'ensemble des conditions administratives et académiques requises figurent sur la présente liste officielle provisoire.
+    </div>
+
     <div class="year-tabs">
-        <button type="button" class="tab-btn active" data-year="ALL">Toutes les années (88)</button>
-        <button type="button" class="tab-btn" data-year="2025-2026">2025-2026 (10)</button>
-        <button type="button" class="tab-btn" data-year="2024-2025">2024-2025 (78)</button>
+        <button type="button" class="tab-btn active" onclick="choisirAnnee('ALL', this)">Toutes les années</button>
+        <button type="button" class="tab-btn" onclick="choisirAnnee('2025-2026', this)">2025-2026</button>
+        <button type="button" class="tab-btn" onclick="choisirAnnee('2024-2025', this)">2024-2025</button>
     </div>
 
     <div class="controls">
-        <input type="search" id="champRecherche" placeholder="Tapez un nom pour filtrer directement...">
-        <select id="filtrePromotion">
+        <input type="search" id="champRecherche" oninput="filtrerTableau()" placeholder="Rechercher votre nom ou post-nom...">
+        <select id="filtrePromotion" onchange="filtrerTableau()">
             <option value="ALL">Toutes les promotions</option>
             <option value="BAC 1 S.I.">BAC 1 S.I.</option>
             <option value="BAC 2 S.I.">BAC 2 S.I.</option>
@@ -62,8 +66,6 @@
         </select>
     </div>
 
-    <div class="stats" id="compteur">Affichage de 88 étudiant(s) en ordre de minerval</div>
-
     <div class="table-wrapper">
         <table id="tableauEtudiants">
             <thead>
@@ -72,47 +74,42 @@
                     <th>Nom et Post-nom</th>
                     <th>Promotion</th>
                     <th>Année Académique</th>
-                    <th>Situation Minerval</th>
+                    <th>Statut Académique</th>
                 </tr>
             </thead>
             <tbody id="corpsTableau">
-                <!-- ========================================================= -->
-                <!-- ANNEE ACADEMIQUE 2025-2026 (10 étudiants minerval soldé)  -->
-                <!-- ========================================================= -->
-                <tr><td>1</td><td>BULAMBO BULAMBO Dominique</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>2</td><td>KAZADI KAYAMBA Leon</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>3</td><td>KAZADI NTAMBO Robert</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>4</td><td>MBUYU WA BANZA Alain</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>5</td><td>MUNDADI EBONDO Justin</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>6</td><td>NGOY MWADI Nathalie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>7</td><td>NGOY WA NGOY Remy</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>8</td><td>NSENGA MUTOMBO Esaie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>9</td><td>KABANGE WA MBUKA Angoulevent</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
-                <tr><td>10</td><td>KITENGIE KITENGIE Dieu merci</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">En ordre (750 000 FC)</span></td></tr>
+                <!-- ANNÉE ACADÉMIQUE 2025-2026 -->
+                <tr><td>1</td><td>BULAMBO BULAMBO Dominique</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>2</td><td>KAZADI KAYAMBA Leon</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>3</td><td>KAZADI NTAMBO Robert</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>4</td><td>MBUYU WA BANZA Alain</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>5</td><td>MUNDADI EBONDO Justin</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>6</td><td>NGOY MWADI Nathalie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>7</td><td>NGOY WA NGOY Remy</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>8</td><td>NSENGA MUTOMBO Esaie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>9</td><td>KABANGE WA MBUKA Angoulevent</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>10</td><td>KITENGIE KITENGIE Dieu merci</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
 
-                <!-- ========================================================= -->
-                <!-- ANNEE ACADEMIQUE 2024-2025 (78 étudiants minerval soldé)  -->
-                <!-- ========================================================= -->
-                <!-- BAC 1 S.I. (23 étudiants) -->
-                <tr><td>1</td><td>BANZA BWANGA Damu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>2</td><td>David LUYENGA Gloire</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>3</td><td>DIBWE WA KASONGO Batwa</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>4</td><td>ILUNGA MUTOMBO Beston</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>5</td><td>ILUNGA NKULA Clovis</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>6</td><td>KALALA NUMBI Barthelemie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>7</td><td>KASONGO KAHAYA Laurent</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>8</td><td>KUMWIMBA NGOY Heritier</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>9</td><td>LENGE MUTENDE Bartard</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>10</td><td>MALOBA UMPEMBA Jean</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>11</td><td>MBUYU WA BANZA Milene</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>12</td><td>MPOYO BANZE Genevieve</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>13</td><td>MUSEKA WA NUMBI Felicien</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>14</td><td>MUTOMBO KASONGO Chaud</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>15</td><td>MUTOMBO MALOBA Doyen</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>16</td><td>MUTWALE WA BANZA Serge</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>17</td><td>NGOY MWANA Nera</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>18</td><td>NGOY WA NGOY Elie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>19</td><td>NUMBI MBUYU Denu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>20</td><td>SANGA MULEYA Lajoie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>21</td><td>TSHOMBA MULONGOY Leon</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
-                <tr><td>22</td><td>TWITE NDAY Idris</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">En ordre (600 000 FC)</span></td></tr>
+                <!-- ANNÉE ACADÉMIQUE 2024-2025 -->
+                <tr><td>1</td><td>BANZA BWANGA Damu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>2</td><td>David LUYENGA Gloire</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>3</td><td>DIBWE WA KASONGO Batwa</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>4</td><td>ILUNGA MUTOMBO Beston</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>5</td><td>ILUNGA NKULA Clovis</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>6</td><td>KALALA NUMBI Barthelemie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>7</td><td>KASONGO KAHAYA Laurent</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>8</td><td>KUMWIMBA NGOY Heritier</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>9</td><td>LENGE MUTENDE Bartard</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>10</td><td>MALOBA UMPEMBA Jean</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>11</td><td>MBUYU WA BANZA Milene</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>12</td><td>MPOYO BANZE Genevieve</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>13</td><td>MUSEKA WA NUMBI Felicien</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>14</td><td>MUTOMBO KASONGO Chaud</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>15</td><td>MUTOMBO MALOBA Doyen</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>16</td><td>MUTWALE WA BANZA Serge</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>17</td><td>NGOY MWANA Nera</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>18</td><td>NGOY WA NGOY Elie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>19</td><td>NUMBI MBUYU Denu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>20</td><td>SANGA MULEYA Lajoie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>21</td><td>TSHOMBA MULONGOY Leon</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                <tr><td>22</td><td>TWITE NDAY Idris</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
