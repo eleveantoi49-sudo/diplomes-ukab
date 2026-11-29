@@ -3,113 +3,318 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKAB - Liste Officielle Provisoire des Étudiants Inscrits</title>
+    <title>UKAB - Portail Officiel du Secrétariat Général Académique</title>
     <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; margin: 0; padding: 0; }
-        nav { background: #002d5e; padding: 15px; text-align: center; }
-        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; font-size: 15px; }
-        nav a:hover, nav a.active { text-decoration: underline; color: #ffd700; }
-        .container { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        header { text-align: center; border-bottom: 2px solid #004085; padding-bottom: 15px; margin-bottom: 20px; }
-        header h1 { margin: 0; color: #004085; font-size: 20px; }
-        header p { margin: 6px 0 0; font-weight: bold; color: #555; font-size: 14px; }
-        .notice { background: #eef4fb; border-left: 4px solid #004085; padding: 12px 15px; margin-bottom: 18px; font-size: 14px; color: #2c3e50; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1e293b; margin: 0; padding: 0; }
+        
+        /* Barre de navigation principale */
+        nav { background: #002d5e; padding: 14px 10px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .nav-link { background: transparent; border: none; color: #e2e8f0; margin: 0 6px; padding: 8px 14px; font-weight: bold; font-size: 15px; cursor: pointer; border-radius: 5px; transition: 0.2s; }
+        .nav-link:hover, .nav-link.active { background: #004085; color: #ffd700; }
+
+        /* Conteneur principal */
+        .container { max-width: 960px; margin: 20px auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        
+        /* En-tête institutionnel */
+        header { text-align: center; border-bottom: 3px solid #004085; padding-bottom: 18px; margin-bottom: 22px; }
+        header h1 { margin: 0; color: #004085; font-size: 22px; letter-spacing: 0.5px; }
+        header p { margin: 6px 0 0; font-weight: bold; color: #475569; font-size: 14px; }
+
+        /* Gestion des pages */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        /* Page Accueil */
+        .hero { background: #eef4fb; padding: 28px 20px; border-radius: 8px; text-align: center; margin-bottom: 25px; border: 1px solid #bfdbfe; }
+        .hero h2 { color: #002d5e; margin-top: 0; font-size: 20px; }
+        .btn-cta { background: #004085; color: white; border: none; padding: 13px 24px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 12px; }
+        .btn-cta:hover { background: #002d5e; }
+        .grid-cards { display: flex; gap: 15px; flex-wrap: wrap; }
+        .card { flex: 1; min-width: 240px; border: 1px solid #e2e8f0; padding: 18px; border-radius: 8px; background: #f8fafc; }
+        .card h3 { color: #004085; margin-top: 0; font-size: 16px; }
+
+        /* Page Liste des inscrits */
+        .notice { background: #eff6ff; border-left: 4px solid #004085; padding: 12px 15px; margin-bottom: 18px; font-size: 14px; color: #1e3a8a; border-radius: 0 6px 6px 0; }
         .year-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
-        .tab-btn { padding: 9px 16px; border: 1px solid #004085; background: #fff; color: #004085; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .tab-btn { padding: 9px 18px; border: 1px solid #004085; background: #fff; color: #004085; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .tab-btn.active { background: #004085; color: #fff; }
-        .controls { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
-        input, select { padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 15px; }
+        .controls { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        input, select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
         input { flex: 1; min-width: 220px; }
-        .table-wrapper { overflow-x: auto; }
+        .table-wrapper { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 6px; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid #ddd; font-size: 14px; }
+        th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
         th { background: #004085; color: #fff; }
-        tr:hover { background-color: #f1f5f9; }
-        .badge-ok { background: #d4edda; color: #155724; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; }
-        .empty-message { text-align: center; padding: 25px; background: #f8fafc; border: 1px dashed #cbd5e1; color: #64748b; display: none; margin-top: 10px; }
-        footer { margin-top: 25px; text-align: right; font-size: 13px; color: #666; border-top: 1px solid #eee; padding-top: 12px; }
+        tr:hover { background-color: #f8fafc; }
+        .badge-ok { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; }
+        .empty-message { text-align: center; padding: 25px; background: #fffbeb; border: 1px dashed #f59e0b; color: #92400e; display: none; margin-top: 12px; border-radius: 6px; }
+
+        /* Page Contact */
+        .info-box { background: #f8fafc; border-left: 4px solid #004085; padding: 18px; margin-bottom: 16px; border-radius: 0 6px 6px 0; }
+        .info-box h3 { margin-top: 0; color: #004085; }
+
+        footer { margin-top: 30px; text-align: center; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 15px; }
     </style>
 </head>
 <body>
 
 <nav>
-    <a href="index.html" class="active">Liste des Inscrits</a>
-    <a href="contact.html">Secrétariat & Contact</a>
+    <button type="button" class="nav-link active" onclick="ouvrirPage('accueil', this)">Accueil</button>
+    <button type="button" class="nav-link" onclick="ouvrirPage('inscrits', this)">Liste des Inscrits</button>
+    <button type="button" class="nav-link" onclick="ouvrirPage('contact', this)">Secrétariat & Contact</button>
 </nav>
 
 <div class="container">
     <header>
-        <h1>UKAB - SECRÉTARIAT GÉNÉRAL ACADÉMIQUE</h1>
-        <p>LISTE OFFICIELLE (PROVISOIRE) DES ÉTUDIANTS RÉGULIÈREMENT INSCRITS</p>
+        <h1>UNIVERSITÉ DE KABONGO (UKAB)</h1>
+        <p>SECRÉTARIAT GÉNÉRAL ACADÉMIQUE</p>
     </header>
 
-    <div class="notice">
-        <strong>Avis aux étudiants :</strong> Seuls les étudiants ayant satisfait à l'ensemble des conditions administratives et académiques requises figurent sur la présente liste officielle provisoire.
+    <!-- PAGE 1 : ACCUEIL -->
+    <div id="page-accueil" class="page-section active">
+        <div class="hero">
+            <h2>Portail Officiel de Vérification Académique</h2>
+            <p>Bienvenue sur le site officiel du Secrétariat Général Académique de l'UKAB. Vérifiez en ligne votre statut d'inscription régulière par promotion et par année académique.</p>
+            <button type="button" class="btn-cta" onclick="ouvrirPage('inscrits', document.querySelectorAll('.nav-link')[1])">Vérifier mon inscription →</button>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card">
+                <h3>Facultés & Filières</h3>
+                <ul>
+                    <li>Sciences Infirmières / Soins Généraux (Bac 1, Bac 2, Bac 3)</li>
+                    <li>Droit (Bac 1, Bac 2, Bac 3)</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Procédure de Vérification</h3>
+                <p>Consultez l'onglet <strong>Liste des Inscrits</strong> et saisissez votre nom dans la barre de recherche. Si votre nom n'apparaît pas sur cette liste provisoire, veuillez vous rapprocher du Secrétariat Général Académique.</p>
+            </div>
+        </div>
     </div>
 
-    <div class="year-tabs">
-        <button type="button" class="tab-btn active" onclick="choisirAnnee('ALL', this)">Toutes les années</button>
-        <button type="button" class="tab-btn" onclick="choisirAnnee('2025-2026', this)">2025-2026</button>
-        <button type="button" class="tab-btn" onclick="choisirAnnee('2024-2025', this)">2024-2025</button>
+    <!-- PAGE 2 : LISTE OFFICIELLE DES INSCRITS -->
+    <div id="page-inscrits" class="page-section">
+        <h2 style="text-align:center; color:#004085; margin-top:0; font-size:18px;">LISTE OFFICIELLE (PROVISOIRE) DES ÉTUDIANTS RÉGULIÈREMENT INSCRITS</h2>
+        
+        <div class="notice">
+            <strong>Avis aux étudiants :</strong> Seuls les étudiants ayant satisfait à l'ensemble des conditions administratives et académiques requises figurent sur la présente liste officielle provisoire.
+        </div>
+
+        <div class="year-tabs">
+            <button type="button" class="tab-btn active" onclick="choisirAnnee('ALL', this)">Toutes les années</button>
+            <button type="button" class="tab-btn" onclick="choisirAnnee('2025-2026', this)">2025-2026</button>
+            <button type="button" class="tab-btn" onclick="choisirAnnee('2024-2025', this)">2024-2025</button>
+        </div>
+
+        <div class="controls">
+            <input type="search" id="champRecherche" onkeyup="filtrerTableau()" oninput="filtrerTableau()" placeholder="Tapez votre nom ou post-nom ici...">
+            <select id="filtrePromotion" onchange="filtrerTableau()">
+                <option value="ALL">Toutes les promotions</option>
+                <option value="BAC 1 S.I.">BAC 1 S.I.</option>
+                <option value="BAC 2 S.I.">BAC 2 S.I.</option>
+                <option value="BAC 3 S.I.">BAC 3 S.I.</option>
+                <option value="BAC 1 Droit">BAC 1 Droit</option>
+                <option value="BAC 2 Droit">BAC 2 Droit</option>
+                <option value="BAC 3 Droit">BAC 3 Droit</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="tableauEtudiants">
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Nom et Post-nom</th>
+                        <th>Promotion</th>
+                        <th>Année Académique</th>
+                        <th>Statut Académique</th>
+                    </tr>
+                </thead>
+                <tbody id="corpsTableau">
+                    <!-- ANNÉE ACADÉMIQUE 2025-2026 -->
+                    <tr><td>1</td><td>BULAMBO BULAMBO Dominique</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>2</td><td>KAZADI KAYAMBA Leon</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>3</td><td>KAZADI NTAMBO Robert</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>4</td><td>MBUYU WA BANZA Alain</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>5</td><td>MUNDADI EBONDO Justin</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>6</td><td>NGOY MWADI Nathalie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>7</td><td>NGOY WA NGOY Remy</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>8</td><td>NSENGA MUTOMBO Esaie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>9</td><td>KABANGE WA MBUKA Angoulevent</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>10</td><td>KITENGIE KITENGIE Dieu merci</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+
+                    <!-- ANNÉE ACADÉMIQUE 2024-2025 -->
+                    <tr><td>1</td><td>BANZA BWANGA Damu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>2</td><td>David LUYENGA Gloire</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>3</td><td>DIBWE WA KASONGO Batwa</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>4</td><td>ILUNGA MUTOMBO Beston</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>5</td><td>ILUNGA NKULA Clovis</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>6</td><td>KALALA NUMBI Barthelemie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>7</td><td>KASONGO KAHAYA Laurent</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>8</td><td>KUMWIMBA NGOY Heritier</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>9</td><td>LENGE MUTENDE Bartard</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>10</td><td>MALOBA UMPEMBA Jean</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>11</td><td>MBUYU WA BANZA Milene</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>12</td><td>MPOYO BANZE Genevieve</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>13</td><td>MUSEKA WA NUMBI Felicien</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>14</td><td>MUTOMBO KASONGO Chaud</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>15</td><td>MUTOMBO MALOBA Doyen</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>16</td><td>MUTWALE WA BANZA Serge</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>17</td><td>NGOY MWANA Nera</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>18</td><td>NGOY WA NGOY Elie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>19</td><td>NUMBI MBUYU Denu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>20</td><td>SANGA MULEYA Lajoie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>21</td><td>TSHOMBA MULONGOY Leon</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>22</td><td>TWITE NDAY Idris</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>23</td><td>YOKO KIKUMBI Victor</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+
+                    <tr><td>24</td><td>ILUNGA MPYANA Samy</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>25</td><td>ILUNGA WA NGOY Gospel</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>26</td><td>KAPATA NYANGA Jean</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>27</td><td>KAZADI KAYAMBA Leon</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>28</td><td>KAZADI NTAMBO Robert</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>29</td><td>MBUYU WA BANZA Alain</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>30</td><td>MUKWAMPA KIZENGA Bienvenu</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>31</td><td>MUNDADI EBONDO Justin</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>32</td><td>MUTAMBA KABWIKA Martin</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>33</td><td>NGOY MWADI Nathalie</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>34</td><td>NSENGA MUTOMBO Esaie</td><td>BAC 2 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+
+                    <tr><td>35</td><td>ILUNGA KABAMBA Idris</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>36</td><td>ILUNGA KASONGO Platon</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>37</td><td>KABANGE WA KAKOMA Patrick</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>38</td><td>KABANGE WA NGOY Chrisman</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>39</td><td>KABULO LWALA Benjamin</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>40</td><td>KALONDA MPOYO Leonard</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>41</td><td>KALONDA WA KALONDA Londre</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>42</td><td>KASONGO NGOY Kitombokela</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>43</td><td>KAZADI KAYUMBA Espoir</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>44</td><td>KISULA WA NGOY Belange</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>45</td><td>KITENGA WA KABANGE Pipo</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>46</td><td>LOMBE KAZADI Bienvenu</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>47</td><td>MBUYU MASANGU Cherubin</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>48</td><td>MPANGA WA NSHIMBA Fanfan</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>49</td><td>MPOYO MWAKAKI Victor</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>50</td><td>MULEYA MUKAYA Sylvie</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>51</td><td>MUTAMBA KAYEMBE Stetemba</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>52</td><td>MUTOMBO KAZADI Emmanuel</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>53</td><td>MUTOMBO MUNKANA Jean</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>54</td><td>MUTOMBO NSHIMBA Christianne</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>55</td><td>MWAMBAY ILUNGA Max</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>56</td><td>MWENYI WA BWANGA Tresor</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>57</td><td>NDAY WA KAYEMBE Calvin</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>58</td><td>NDUNGA KIMOTO Andre</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>59</td><td>NGOY MBAYO Pascal</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>60</td><td>NGOY WA BANZA Seya</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>61</td><td>NGOY WA LUNKAMBA Cyprien</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>62</td><td>NKULU KILUMBA Olivier</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>63</td><td>NKULU NGOY Elie</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>64</td><td>NSHIMBA WA KUBATWA Leki</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>65</td><td>NUMBI NDALA Fabien</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>66</td><td>NUMBI NGOY Denis</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>67</td><td>TWITE KABULO Faline</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>68</td><td>TWITE MUTOMBO Angele</td><td>BAC 3 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+
+                    <tr><td>69</td><td>DYEMO KALOMBO Adelard</td><td>BAC 1 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>70</td><td>LUKELE MUNDELE Issac</td><td>BAC 1 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>71</td><td>MBUYA WA MBUYA Ferdinand</td><td>BAC 1 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>72</td><td>KABANGE WA MBUKA Angoulevent</td><td>BAC 2 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>73</td><td>King MULENDA Kantoto</td><td>BAC 2 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>74</td><td>KITENGE KITENGE Dieu-merci</td><td>BAC 2 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>75</td><td>WAKUKITEMENE MUKAYA Libanais</td><td>BAC 2 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>76</td><td>KABOYO Medard Dumaro</td><td>BAC 3 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                    <tr><td>77</td><td>KILOLOL Ferdina Amsine</td><td>BAC 3 Droit</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="messageVide" class="empty-message">
+            Aucun étudiant trouvé. Si votre nom n'apparaît pas sur cette liste provisoire, veuillez vous présenter au Secrétariat Général Académique pour régularisation.
+        </div>
     </div>
 
-    <div class="controls">
-        <input type="search" id="champRecherche" oninput="filtrerTableau()" placeholder="Rechercher votre nom ou post-nom...">
-        <select id="filtrePromotion" onchange="filtrerTableau()">
-            <option value="ALL">Toutes les promotions</option>
-            <option value="BAC 1 S.I.">BAC 1 S.I.</option>
-            <option value="BAC 2 S.I.">BAC 2 S.I.</option>
-            <option value="BAC 3 S.I.">BAC 3 S.I.</option>
-            <option value="BAC 1 Droit">BAC 1 Droit</option>
-            <option value="BAC 2 Droit">BAC 2 Droit</option>
-            <option value="BAC 3 Droit">BAC 3 Droit</option>
-        </select>
+    <!-- PAGE 3 : SECRÉTARIAT & CONTACT -->
+    <div id="page-contact" class="page-section">
+        <div class="info-box">
+            <h3>Secrétariat Général Académique</h3>
+            <p><strong>Responsable :</strong> C.T KALAMBO MULONGOY Léon</p>
+            <p><strong>Siège :</strong> Kabongo, République Démocratique du Congo</p>
+        </div>
+        <div class="info-box">
+            <h3>Réclamations et Régularisation</h3>
+            <p>Les étudiants dont le nom ne figure pas sur la liste officielle provisoire ou qui constatent une erreur d'orthographe sont priés de se présenter munis de leurs pièces justificatives au bureau du Secrétariat Général Académique.</p>
+        </div>
     </div>
 
-    <div class="table-wrapper">
-        <table id="tableauEtudiants">
-            <thead>
-                <tr>
-                    <th>N°</th>
-                    <th>Nom et Post-nom</th>
-                    <th>Promotion</th>
-                    <th>Année Académique</th>
-                    <th>Statut Académique</th>
-                </tr>
-            </thead>
-            <tbody id="corpsTableau">
-                <!-- ANNÉE ACADÉMIQUE 2025-2026 -->
-                <tr><td>1</td><td>BULAMBO BULAMBO Dominique</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>2</td><td>KAZADI KAYAMBA Leon</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>3</td><td>KAZADI NTAMBO Robert</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>4</td><td>MBUYU WA BANZA Alain</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>5</td><td>MUNDADI EBONDO Justin</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>6</td><td>NGOY MWADI Nathalie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>7</td><td>NGOY WA NGOY Remy</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>8</td><td>NSENGA MUTOMBO Esaie</td><td>BAC 3 S.I.</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>9</td><td>KABANGE WA MBUKA Angoulevent</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>10</td><td>KITENGIE KITENGIE Dieu merci</td><td>BAC 3 Droit</td><td>2025-2026</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+    <footer>
+        Fait à KABONGO — <strong>Le SEC. GEN. ACAD. / UKAB — C.T KALAMBO MULONGOY Léon</strong>
+    </footer>
+</div>
 
-                <!-- ANNÉE ACADÉMIQUE 2024-2025 -->
-                <tr><td>1</td><td>BANZA BWANGA Damu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>2</td><td>David LUYENGA Gloire</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>3</td><td>DIBWE WA KASONGO Batwa</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>4</td><td>ILUNGA MUTOMBO Beston</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>5</td><td>ILUNGA NKULA Clovis</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>6</td><td>KALALA NUMBI Barthelemie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>7</td><td>KASONGO KAHAYA Laurent</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>8</td><td>KUMWIMBA NGOY Heritier</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>9</td><td>LENGE MUTENDE Bartard</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>10</td><td>MALOBA UMPEMBA Jean</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>11</td><td>MBUYU WA BANZA Milene</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>12</td><td>MPOYO BANZE Genevieve</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>13</td><td>MUSEKA WA NUMBI Felicien</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>14</td><td>MUTOMBO KASONGO Chaud</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>15</td><td>MUTOMBO MALOBA Doyen</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>16</td><td>MUTWALE WA BANZA Serge</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>17</td><td>NGOY MWANA Nera</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>18</td><td>NGOY WA NGOY Elie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>19</td><td>NUMBI MBUYU Denu</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>20</td><td>SANGA MULEYA Lajoie</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>21</td><td>TSHOMBA MULONGOY Leon</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
-                <tr><td>22</td><td>TWITE NDAY Idris</td><td>BAC 1 S.I.</td><td>2024-2025</td><td><span class="badge-ok">Inscrit régulièrement</span></td></tr>
+<script>
+    var anneeActive = "ALL";
+
+    function ouvrirPage(nomPage, boutonNav) {
+        var pages = document.getElementsByClassName("page-section");
+        for (var i = 0; i < pages.length; i++) {
+            pages[i].classList.remove("active");
+        }
+        document.getElementById("page-" + nomPage).classList.add("active");
+
+        var liens = document.getElementsByClassName("nav-link");
+        for (var j = 0; j < liens.length; j++) {
+            liens[j].classList.remove("active");
+        }
+        if (boutonNav) {
+            boutonNav.classList.add("active");
+        }
+    }
+
+    function choisirAnnee(annee, bouton) {
+        anneeActive = annee;
+        var boutons = document.getElementsByClassName("tab-btn");
+        for (var i = 0; i < boutons.length; i++) {
+            boutons[i].classList.remove("active");
+        }
+        bouton.classList.add("active");
+        filtrerTableau();
+    }
+
+    function nettoyerTexte(texte) {
+        return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
+    }
+
+    function filtrerTableau() {
+        var recherche = nettoyerTexte(document.getElementById("champRecherche").value);
+        var promo = document.getElementById("filtrePromotion").value;
+        var lignes = document.getElementById("corpsTableau").getElementsByTagName("tr");
+        var visibles = 0;
+
+        for (var i = 0; i < lignes.length; i++) {
+            var cellules = lignes[i].getElementsByTagName("td");
+            if (cellules.length >= 4) {
+                var nom = nettoyerTexte(cellules[1].textContent);
+                var promotion = cellules[2].textContent.trim();
+                var annee = cellules[3].textContent.trim();
+
+                var okNom = nom.indexOf(recherche) > -1;
+                var okPromo = (promo === "ALL") || (promotion === promo);
+                var okAnnee = (anneeActive === "ALL") || (annee === anneeActive);
+
+                if (okNom && okPromo && okAnnee) {
+                    lignes[i].style.display = "";
+                    visibles++;
+                } else {
+                    lignes[i].style.display = "none";
+                }
+            }
+        }
+
+        document.getElementById("messageVide").style.display = (visibles === 0) ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>
